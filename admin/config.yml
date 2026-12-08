@@ -137,7 +137,7 @@ collections:
                     fields:
                       - { label: 날짜, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
                       - { label: 내용, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
-                  - { label: 오른쪽 안내 글 (주소 등), name: side_text, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [] }
+                  - { label: 오른쪽 안내 글 (주소 등), name: side_text, widget: markdown, required: false, hint: "전부 지우면 오른쪽 칸이 없어지고 뉴스가 가운데로 와요.", buttons: [bold, italic, link], editor_components: [] }
                   - *style
 
               # ───────── 버튼 ─────────
@@ -470,12 +470,12 @@ collections:
             widget: list
             label_singular: 페이지
             summary: "{{fields.page}} · {{fields.image}}"
-            hint: "Research · Group · Photos · Publications 등 Home 외 페이지 맨 위의 큰 사진입니다. 스크롤 모션은 모든 페이지가 같고, 사진만 페이지마다 달라요. (Home의 대문 사진은 Home 페이지의 '배너' 블록에서 바꿔요.) 모션 세기는 '메뉴 · 푸터'에서 조절해요."
+            hint: "Research · Group · Photos · Publications 등 Home 외 페이지 맨 위의 큰 사진입니다. 스크롤 모션은 모든 페이지가 같고, 사진만 페이지마다 달라요. (Home은 여기에 추가하면 Home 배너 블록 값 대신 이 값이 적용돼요. 비워 둔 칸은 Home 배너 블록 값을 써요.) 모션 세기는 '메뉴 · 푸터'에서 조절해요."
             fields:
               - label: 어느 페이지의 사진인가요?
                 name: page
                 widget: select
-                options: [{ label: Research, value: research }, { label: Group, value: group }, { label: Photos, value: photos }, { label: Publications, value: publications }, { label: Alumni, value: alumni }]
+                options: [{ label: Home, value: home }, { label: Research, value: research }, { label: Group, value: group }, { label: Photos, value: photos }, { label: Publications, value: publications }, { label: Alumni, value: alumni }]
               - { label: 대문 사진, name: image, widget: image, required: false, hint: "가로로 긴 큰 사진(가로 1500px 이상 권장)이 좋아요. 비우면 그 페이지는 대문 사진이 없어요." }
               - { label: 사진 높이 (px, 메뉴 줄 아래부터), name: height, widget: number, value_type: int, min: 80, max: 900, default: 300 }
               - { label: 사진 보이는 위치 (0=윗부분, 50=가운데, 100=아랫부분), name: focus_y, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "스크롤하면 여기서부터 사진이 위로 올라가요." }

@@ -64,7 +64,7 @@
         .sort((a, c) => String(c.i.date || '').localeCompare(String(a.i.date || '')) || a.n - c.n);
       const list = items.map(({ i }) => '<div class="item"><div class="date">' + fmtDate(i.date) + '</div><div class="tx">' + mdInline(i.text) + '</div></div>').join('');
       const side = b.side_text ? '<aside class="side md">' + md(b.side_text) + '</aside>' : '';
-      return blk('blk-news', b, '<div class="cols"><div class="main">' + (b.heading ? '<h2>' + esc(b.heading) + '</h2>' : '') + list + '</div>' + side + '</div>');
+      return blk('blk-news' + (side ? '' : ' no-side'), b, '<div class="cols"><div class="main">' + (b.heading ? '<h2>' + esc(b.heading) + '</h2>' : '') + list + '</div>' + side + '</div>');
     },
     button(b) {
       const color = col(b.button_color);
@@ -289,11 +289,17 @@
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
     const page = document.body.dataset.page || 'home';
     const soft = u => get(u).catch(() => ({}));
-    Promise.all([get('content/' + page + '.json'), get('content/site.json'), page === 'home' ? {} : soft('content/banners.json')]).then(([p, s, bn]) => {
+    Promise.all([get('content/' + page + '.json'), get('content/site.json'), soft('content/banners.json')]).then(([p, s, bn]) => {
       // Home 외 페이지: 맨 위에 '대문 사진'(content/banners.json)을 붙입니다. 페이지 안에 이미 배너 블록이 있으면 그것을 씁니다.
       let blocks = p.blocks || [];
-      const mine = ((bn && bn.pages) || []).filter(x => x && x.page === page && x.image)[0];
-      if (mine && !(blocks[0] && blocks[0].type === 'hero')) {
+      const mine = ((bn && bn.pages) || []).filter(x => x && x.page === page && (x.image || page === 'home'))[0];
+      if (mine && page === 'home' && blocks[0] && blocks[0].type === 'hero') {
+        // Home: '대문 사진 (페이지별)'에 Home을 추가하면 Home의 첫 배너 블록 값을 덮어씁니다(채워진 칸만).
+        const h0 = Object.assign({}, blocks[0]);
+        ['image', 'kicker', 'title', 'height', 'focus_y', 'overlay'].forEach(k => { if (mine[k] !== undefined && mine[k] !== null && mine[k] !== '') h0[k] = mine[k]; });
+        if (mine.title_size || col(mine.title_color)) h0.style = Object.assign({}, h0.style, mine.title_size ? { heading_size: mine.title_size } : {}, col(mine.title_color) ? { heading_color: mine.title_color, text_color: mine.title_color } : {});
+        blocks = [h0].concat(blocks.slice(1));
+      } else if (mine && page !== 'home' && !(blocks[0] && blocks[0].type === 'hero')) {
         blocks = [{ type: 'hero', image: mine.image, kicker: mine.kicker, title: mine.title, height: mine.height, focus_y: mine.focus_y, overlay: mine.overlay,
           banner: true,
           style: { text_color: col(mine.title_color) || '#ffffff', heading_color: col(mine.title_color) || '#ffffff', align: 'center', font_size: num(mine.title_size, 56) * .4, heading_size: num(mine.title_size, 56), pad_top: 0, pad_bottom: 0 } }].concat(blocks);
