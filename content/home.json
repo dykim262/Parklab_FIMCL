@@ -5,7 +5,7 @@
       "image": "images/uploads/hero-mof.webp",
       "kicker": "Korea Advanced Institute of Science and Technology",
       "title": "INORGANIC MATERIALS CHEMISTRY",
-      "height": 254,
+      "height": 288,
       "overlay": 0,
       "style": {
         "text_color": "#ffffff",
@@ -18,7 +18,7 @@
     },
     {
       "type": "news_list",
-      "heading": "GROUP NEWS",
+      "heading": "",
       "items": [
         {
           "date": "2026-11-04",
