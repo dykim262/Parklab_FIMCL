@@ -273,7 +273,7 @@
           "text": "test\n\n[논문](https://doi.org/10.1021/jacs.4c02326) 링크 연결"
         }
       ],
-      "side_text": "**The Park Group**\n\n291 Daehak-ro\n\nDaejeon 34141, Korea\n\nOffice: Chem Bldg #4104\n\nLab: Chem Bldg #3131,3132",
+      "side_text": "",
       "style": {
         "text_color": "#5f5f5f",
         "heading_color": "#2b2b2b",
