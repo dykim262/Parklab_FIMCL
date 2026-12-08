@@ -74,7 +74,7 @@
     page_title(b) {
       const st = b.style || {};
       const btn = b.button_label ? '<a class="pt-btn" href="' + esc(safeUrl(b.button_url)) + '">' + esc(b.button_label) + '</a>' : '';
-      const inner = '<div class="pt-row"><h1>' + esc(b.title) + '</h1>' + btn + '</div>' +
+      const inner = '<div class="pt-row">' + (b.title ? '<h1>' + esc(b.title) + '</h1>' : '') + btn + '</div>' +
         (b.rule === false ? '' : '<hr class="rule" style="margin-top:' + Math.max(0, Math.min(num(b.rule_gap, 28), 200)) + 'px">');
       return blk('blk-pg blk-pt' + (b.title_regular ? ' reg' : ''), b, inner);
     },

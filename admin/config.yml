@@ -180,12 +180,12 @@ collections:
             hint: "블록을 추가·삭제하고, 왼쪽의 점 6개(⋮⋮)를 잡아 끌어서 순서를 바꿀 수 있어요. 위에서 아래 순서대로 화면에 나옵니다."
             types:
               - &t_page_title
-                label: 페이지 제목 (큰 제목 + 가는 줄)
+                label: 페이지 제목 + 가는 줄 (본문 맨 위 큰 제목)
                 name: page_title
                 widget: object
                 summary: "제목 · {{fields.title}}"
                 fields:
-                  - { label: "제목", name: title, widget: string }
+                  - { label: "제목 (비우면 제목 글자는 안 나와요)", name: title, widget: string, required: false, hint: "대문 사진 아래의 큰 제목입니다. 이 블록을 통째로 지우면 제목과 선이 모두 사라지고, 블록 추가 → 페이지 제목으로 다시 넣을 수 있어요. 선만 없애려면 아래 선 보이기를 끄세요." }
                   - { label: "제목 글자를 보통 굵기로 (끄면 굵게)", name: title_regular, widget: boolean, default: false, required: false }
                   - { label: "제목 아래 가는 줄 보이기", name: rule, widget: boolean, default: true, required: false }
                   - { label: "제목과 가는 줄 사이 간격 (px)", name: rule_gap, widget: number, value_type: int, min: 0, max: 200, default: 28 }

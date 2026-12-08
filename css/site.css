@@ -51,8 +51,7 @@ body.no-hero #site-main{padding-top:var(--hh,64px)}
 .blk-hero .title{font-size:var(--hfs);font-weight:700;line-height:1.1;margin:0;color:var(--hfg,var(--fg,#fff))}
 .blk-hero .sub{margin-top:1em}
 #site-main>.blk-hero:first-child{min-height:calc(var(--h,324px) + var(--hh,64px));padding-top:calc(var(--pt,0px) + var(--hh,64px))}
-.blk-hero .title,.blk-hero .kicker{font-family:var(--font);font-weight:400;font-style:normal;letter-spacing:0}
-.blk-hero .title{line-height:1.15}
+.blk-hero.pg-banner .title{font-family:var(--font);font-weight:400;letter-spacing:0;line-height:1.15}
 @media(max-width:700px){.blk-hero .title{font-size:calc(var(--hfs)*.52)}.blk-hero .kicker{font-size:calc(var(--fs)*.8)}}
 .blk-it .row{display:flex;gap:40px;align-items:var(--va,flex-start)}
 .blk-it .row.right{flex-direction:row-reverse}
