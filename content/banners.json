@@ -1,0 +1,40 @@
+{
+ "pages": [
+  {
+   "page": "research",
+   "image": "images/uploads/group-slide-03.webp",
+   "height": 254,
+   "focus_y": 60,
+   "overlay": 0,
+   "kicker": "",
+   "title": ""
+  },
+  {
+   "page": "group",
+   "image": "images/uploads/group-slide-05.webp",
+   "height": 254,
+   "focus_y": 65,
+   "overlay": 0,
+   "kicker": "",
+   "title": ""
+  },
+  {
+   "page": "photos",
+   "image": "images/uploads/group-slide-04.webp",
+   "height": 254,
+   "focus_y": 70,
+   "overlay": 0,
+   "kicker": "",
+   "title": ""
+  },
+  {
+   "page": "publications",
+   "image": "images/uploads/group-slide-08.webp",
+   "height": 254,
+   "focus_y": 70,
+   "overlay": 0,
+   "kicker": "",
+   "title": ""
+  }
+ ]
+}
