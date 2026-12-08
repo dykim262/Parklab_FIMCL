@@ -2,8 +2,8 @@
   "blocks": [
     {
       "type": "page_title",
-      "title": "GROUP MEMBERS",
-      "rule": true,
+      "title": " ",
+      "rule": false,
       "rule_gap": 25,
       "style": {
         "pad_top": 61,
