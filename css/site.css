@@ -11,23 +11,29 @@ img{max-width:100%;height:auto}
 :focus-visible{outline:3px solid #36b5aa;outline-offset:2px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 
-/* header */
-.site-header{background:var(--hbg,#1c1c1c);color:#fff;position:relative;z-index:20}
-.site-header .bar{max-width:1180px;margin:0 auto;padding:0 20px;min-height:84px;display:flex;align-items:center;gap:28px}
+/* header: 대문 사진 위에 투명하게 떠 있다가, 스크롤하면 공통 남색으로 바뀝니다 */
+:root{--hh:64px;--hfs2:15px}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,0));transition:background-color .3s ease}
+.site-header.solid,.site-header.open{background:var(--brand)}
+.site-header .bar{max-width:1500px;margin:0 auto;padding:0 40px;min-height:var(--hh,64px);display:flex;align-items:center;gap:30px}
 .site-header .logo{margin-right:auto;display:block;line-height:0}
-.site-header .logo img{width:180px;height:auto}
+.site-header .logo img{width:112px;height:auto}
 .site-header nav{display:flex;align-items:center;gap:30px}
-.site-header nav a{color:#fff;text-decoration:none;font-size:13.4px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
-.site-header nav a:hover,.site-header nav a[aria-current=page]{border-color:#fff}
-.site-header .cta{background:var(--cta,#36b5aa);color:#fff;text-decoration:none;font-size:13.4px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 34px;border-radius:300px}
+.site-header nav a{color:#fff;text-decoration:none;font-size:var(--hfs2,15px);font-weight:400;letter-spacing:0;padding:6px 0;border-bottom:2px solid transparent;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.site-header nav a:hover{border-color:rgba(255,255,255,.7)}
+.site-header nav a[aria-current=page]{font-weight:700}
+.site-header .cta{background:var(--cta,#36b5aa);color:#fff;text-decoration:none;font-size:var(--hfs2,15px);font-weight:600;padding:10px 26px;border-radius:300px}
 .site-header .burger{display:none;background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:8px 10px;cursor:pointer}
+body.no-hero #site-main{padding-top:var(--hh,64px)}
+.pv .site-header{position:relative;background:var(--brand)}
 @media(max-width:860px){
- .site-header .bar{flex-wrap:wrap;min-height:64px;gap:0;padding-top:10px;padding-bottom:10px}
- .site-header .logo img{width:130px}
+ :root{--hh:56px}
+ .site-header .bar{flex-wrap:wrap;min-height:var(--hh,56px);gap:0;padding:6px 20px}
+ .site-header .logo img{width:100px}
  .site-header .burger{display:block}
  .site-header nav,.site-header .cta{display:none}
  .site-header.open nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:4px 0 8px;order:3}
- .site-header.open nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+ .site-header.open nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px}
  .site-header.open .cta{display:block;width:100%;text-align:center;order:4;margin:8px 0 16px}
 }
 
@@ -44,6 +50,8 @@ img{max-width:100%;height:auto}
 .blk-hero .kicker{font-style:italic;font-size:var(--fs);margin:0 0 .35em}
 .blk-hero .title{font-size:var(--hfs);font-weight:700;line-height:1.1;margin:0;color:var(--hfg,var(--fg,#fff))}
 .blk-hero .sub{margin-top:1em}
+#site-main>.blk-hero:first-child{min-height:calc(var(--h,324px) + var(--hh,64px));padding-top:calc(var(--pt,0px) + var(--hh,64px))}
+.blk-hero.pg-banner .title{font-weight:400;letter-spacing:.14em;line-height:1.15}
 @media(max-width:700px){.blk-hero .title{font-size:calc(var(--hfs)*.52)}.blk-hero .kicker{font-size:calc(var(--fs)*.8)}}
 .blk-it .row{display:flex;gap:40px;align-items:var(--va,flex-start)}
 .blk-it .row.right{flex-direction:row-reverse}

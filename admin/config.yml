@@ -167,7 +167,7 @@ collections:
                     fields:
                       - { label: 배경색, name: bg_color, widget: color, allowInput: true, required: false }
 
-      # ═════════ 아래는 하위 페이지입니다 (Research · Group · Alumni · Photos · Publications · Teaching) ═════════
+      # ═════════ 아래는 하위 페이지입니다 (Research · Group · Alumni · Photos · Publications) ═════════
       - name: research
         label: "Research"
         file: content/research.json
@@ -457,32 +457,6 @@ collections:
               - *t_photo_grid
               - *t_two_columns
 
-      - name: teaching
-        label: "Teaching"
-        file: content/teaching.json
-        format: json
-        fields:
-          - label: 페이지 블록
-            name: blocks
-            widget: list
-            label_singular: 블록
-            hint: "블록을 추가·삭제하고, 왼쪽의 점 6개(⋮⋮)를 잡아 끌어서 순서를 바꿀 수 있어요. 위에서 아래 순서대로 화면에 나옵니다."
-            types:
-              - *t_page_title
-              - *t_richtext
-              - *t_text
-              - *t_image
-              - *t_image_text
-              - *t_button
-              - *t_spacer
-              - *t_slideshow
-              - *t_members
-              - *t_line_list
-              - *t_course_list
-              - *t_publications
-              - *t_photo_grid
-              - *t_two_columns
-
   - name: settings
     label: 사이트 공통
     files:
@@ -501,13 +475,15 @@ collections:
               - label: 어느 페이지의 사진인가요?
                 name: page
                 widget: select
-                options: [{ label: Research, value: research }, { label: Group, value: group }, { label: Photos, value: photos }, { label: Publications, value: publications }, { label: Alumni, value: alumni }, { label: Teaching, value: teaching }]
+                options: [{ label: Research, value: research }, { label: Group, value: group }, { label: Photos, value: photos }, { label: Publications, value: publications }, { label: Alumni, value: alumni }]
               - { label: 대문 사진, name: image, widget: image, required: false, hint: "가로로 긴 큰 사진(가로 1500px 이상 권장)이 좋아요. 비우면 그 페이지는 대문 사진이 없어요." }
-              - { label: 높이 (px), name: height, widget: number, value_type: int, min: 80, max: 900, default: 254 }
+              - { label: 사진 높이 (px, 메뉴 줄 아래부터), name: height, widget: number, value_type: int, min: 80, max: 900, default: 300 }
               - { label: 사진 보이는 위치 (0=윗부분, 50=가운데, 100=아랫부분), name: focus_y, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "스크롤하면 여기서부터 사진이 위로 올라가요." }
               - { label: 사진 위 어둡게 (0~90), name: overlay, widget: number, value_type: int, min: 0, max: 90, default: 0, required: false }
               - { label: 작은 글줄 (선택), name: kicker, widget: string, required: false }
-              - { label: 큰 제목 (선택), name: title, widget: string, required: false }
+              - { label: 페이지 이름 (대문 사진 가운데 큰 글씨), name: title, widget: string, required: false, hint: "예: PHOTOS. 비우면 글씨가 없어요." }
+              - { label: 페이지 이름 글자 크기 (px), name: title_size, widget: number, value_type: int, min: 16, max: 140, default: 56, required: false }
+              - { label: 페이지 이름 글자색, name: title_color, widget: color, allowInput: true, default: "#ffffff", required: false }
       - name: site
         label: 메뉴 · 푸터
         file: content/site.json
@@ -521,7 +497,8 @@ collections:
             widget: object
             fields:
               - { label: 로고 사진, name: logo, widget: image, required: false }
-              - { label: 배경색, name: bg_color, widget: color, allowInput: true, required: false }
+              - { label: 메뉴 줄 높이 (px, PC), name: height, widget: number, value_type: int, min: 40, max: 140, default: 64, required: false, hint: "맨 위 메뉴 줄의 두께예요. 기본 64" }
+              - { label: 메뉴 글자 크기 (px), name: font_size, widget: number, value_type: int, min: 11, max: 28, default: 15, required: false }
               - label: 메뉴 항목
                 name: menu
                 widget: list

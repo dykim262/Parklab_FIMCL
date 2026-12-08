@@ -40,7 +40,7 @@
       const img = b.image ? 'url("' + abs(o.img(b.image)).replace(/"/g, '%22') + '")' : 'none';
       const inner = '<div class="hin">' + (b.kicker ? '<p class="kicker">' + esc(b.kicker) + '</p>' : '') +
         (b.title ? '<h1 class="title">' + esc(b.title) + '</h1>' : '') + '</div>';
-      return blk('blk-hero' + (b.image ? ' has-motion' : ''), b, inner, ['--h:' + Math.max(80, Math.min(num(b.height, 324), 900)) + 'px', '--img:' + img, '--py:' + Math.max(0, Math.min(num(b.focus_y, 50), 100)) + '%', '--ov:' + Math.max(0, Math.min(num(b.overlay, 0), 90)) / 100], false);
+      return blk('blk-hero' + (b.image ? ' has-motion' : '') + (b.banner ? ' pg-banner' : ''), b, inner, ['--h:' + Math.max(80, Math.min(num(b.height, 324), 900)) + 'px', '--img:' + img, '--py:' + Math.max(0, Math.min(num(b.focus_y, 50), 100)) + '%', '--ov:' + Math.max(0, Math.min(num(b.overlay, 0), 90)) / 100], false);
     },
     text(b) {
       return blk('blk-text', b, (b.heading ? '<h2>' + esc(b.heading) + '</h2>' : '') + '<div class="md">' + md(b.body) + '</div>');
@@ -148,12 +148,12 @@
     h = h || {};
     const cur = String(current || '').replace(/^\.\//, '');
     const same = u => { u = String(u || '').replace(/^\.\//, '').split('#')[0].split('?')[0]; return u === cur || (cur === 'index.html' && (u === '' || u === './')); };
-    const nav = (h.menu || []).filter(m => !/(^|\/)contact\.html$/i.test(String(m.url || '').split(/[?#]/)[0])).map(m => '<a href="' + esc(safeUrl(m.url)) + '"' + (same(m.url) ? ' aria-current="page"' : '') + '>' + esc(m.label) + '</a>').join('');
-    const st = (col(h.bg_color) ? '--hbg:' + col(h.bg_color) + ';' : '') + (col(h.button_color) ? '--cta:' + col(h.button_color) : '');
+    const nav = (h.menu || []).filter(m => !/(^|\/)(contact|teaching)\.html$/i.test(String(m.url || '').split(/[?#]/)[0])).map(m => '<a href="' + esc(safeUrl(m.url)) + '"' + (same(m.url) ? ' aria-current="page"' : '') + '>' + esc(m.label) + '</a>').join('');
+    const st = (col(h.button_color) ? '--cta:' + col(h.button_color) : '');
     return '<header class="site-header" style="' + esc(st) + '"><div class="bar"><a class="logo" href="index.html">' +
       (h.logo ? '<img src="' + esc(h.logo) + '" alt="Park Group">' : '<strong>Park Group</strong>') + '</a>' +
       '<nav id="main-nav">' + nav + '</nav>' +
-      (h.button_label && !/(^|\/)contact\.html$/i.test(String(h.button_url || '').split(/[?#]/)[0]) ? '<a class="cta" href="' + esc(safeUrl(h.button_url)) + '">' + esc(h.button_label) + '</a>' : '') +
+      (h.button_label && !/(^|\/)(contact|teaching)\.html$/i.test(String(h.button_url || '').split(/[?#]/)[0]) ? '<a class="cta" href="' + esc(safeUrl(h.button_url)) + '">' + esc(h.button_label) + '</a>' : '') +
       '<button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></header>';
   }
   function renderFooter(f, brand) {
@@ -271,7 +271,18 @@
     tick();
   }
 
-  root.PL = { wireHeroMotion, renderBlocks, renderHeader, renderFooter, wireMenu, wireExtras, md };
+  /* 상단 메뉴: 고정 + 대문 사진을 지나면 남색 */
+  function wireHeader(scope) {
+    const hd = scope.querySelector('.site-header'); if (!hd) return;
+    const hero = scope.querySelector('#site-main > .blk-hero:first-child');
+    if (!hero) { hd.classList.add('solid'); document.body.classList.add('no-hero'); return; }
+    let q = false;
+    const upd = () => { q = false; hd.classList.toggle('solid', hero.getBoundingClientRect().bottom <= hd.offsetHeight + 1); };
+    const req = () => { if (!q) { q = true; root.requestAnimationFrame(upd); } };
+    root.addEventListener('scroll', req, { passive: true }); root.addEventListener('resize', req); upd();
+  }
+
+  root.PL = { wireHeader, wireHeroMotion, renderBlocks, renderHeader, renderFooter, wireMenu, wireExtras, md };
 
   // Public page bootstrap (skipped inside the admin preview).
   if (root.document && document.getElementById('site-main')) {
@@ -284,14 +295,19 @@
       const mine = ((bn && bn.pages) || []).filter(x => x && x.page === page && x.image)[0];
       if (mine && !(blocks[0] && blocks[0].type === 'hero')) {
         blocks = [{ type: 'hero', image: mine.image, kicker: mine.kicker, title: mine.title, height: mine.height, focus_y: mine.focus_y, overlay: mine.overlay,
-          style: { text_color: '#ffffff', align: 'center', font_size: 24, heading_size: 52, pad_top: 0, pad_bottom: 0 } }].concat(blocks);
+          banner: true,
+          style: { text_color: col(mine.title_color) || '#ffffff', heading_color: col(mine.title_color) || '#ffffff', align: 'center', font_size: num(mine.title_size, 56) * .4, heading_size: num(mine.title_size, 56), pad_top: 0, pad_bottom: 0 } }].concat(blocks);
       }
       if (s.site_title && page === 'home') document.title = s.site_title; // 하위 페이지는 각 html 파일의 제목을 씁니다
       document.getElementById('site-header').innerHTML = renderHeader(s.header, (location.pathname.split('/').pop() || 'index.html'));
       document.getElementById('site-main').innerHTML = renderBlocks(blocks);
       document.getElementById('site-footer').innerHTML = renderFooter(s.footer, s.brand_color);
       if (col(s.brand_color)) document.documentElement.style.setProperty('--brand', col(s.brand_color));
+      const hh = num(s.header && s.header.height, 0), hf = num(s.header && s.header.font_size, 0);
+      if (hh >= 40 && hh <= 140 && root.innerWidth > 860) document.documentElement.style.setProperty('--hh', hh + 'px');
+      if (hf >= 11 && hf <= 28) document.documentElement.style.setProperty('--hfs2', hf + 'px');
       wireMenu(document);
+      wireHeader(document);
       wireExtras(document);
       wireHeroMotion(document, s.hero_motion == null ? 60 : s.hero_motion);
       document.documentElement.dataset.ready = '1';
