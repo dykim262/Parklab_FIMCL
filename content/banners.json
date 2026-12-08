@@ -1,59 +1,59 @@
 {
- "pages": [
-  {
-   "page": "home",
-   "image": "",
-   "height": 254,
-   "focus_y": 50,
-   "overlay": 0,
-   "kicker": "",
-   "title": "",
-   "title_size": 52,
-   "title_color": "#ffffff"
-  },
-  {
-   "page": "research",
-   "image": "images/uploads/hero-mof.webp",
-   "height": 300,
-   "focus_y": 60,
-   "overlay": 25,
-   "kicker": "",
-   "title": "RESEARCH",
-   "title_size": 56,
-   "title_color": "#ffffff"
-  },
-  {
-   "page": "group",
-   "image": "images/uploads/group-slide-03.webp",
-   "height": 300,
-   "focus_y": 65,
-   "overlay": 25,
-   "kicker": "",
-   "title": "GROUP",
-   "title_size": 56,
-   "title_color": "#ffffff"
-  },
-  {
-   "page": "photos",
-   "image": "images/uploads/group-slide-03.webp",
-   "height": 300,
-   "focus_y": 70,
-   "overlay": 25,
-   "kicker": "",
-   "title": "PHOTOS",
-   "title_size": 56,
-   "title_color": "#ffffff"
-  },
-  {
-   "page": "publications",
-   "image": "images/uploads/group-slide-03.webp",
-   "height": 300,
-   "focus_y": 70,
-   "overlay": 25,
-   "kicker": "",
-   "title": "PUBLICATIONS",
-   "title_size": 56,
-   "title_color": "#ffffff"
-  }
- ]
+  "pages": [
+    {
+      "height": 300,
+      "title_size": 52,
+      "page": "home",
+      "overlay": 0,
+      "focus_y": 50,
+      "kicker": "",
+      "title": "",
+      "image": "",
+      "title_color": "#ffffff"
+    },
+    {
+      "height": 300,
+      "title_size": 56,
+      "page": "research",
+      "overlay": 25,
+      "focus_y": 60,
+      "kicker": "",
+      "title": "RESEARCH",
+      "image": "images/uploads/hero-mof.webp",
+      "title_color": "#ffffff"
+    },
+    {
+      "height": 300,
+      "title_size": 56,
+      "page": "group",
+      "overlay": 25,
+      "focus_y": 65,
+      "kicker": "",
+      "title": "GROUP",
+      "image": "images/uploads/group-slide-03.webp",
+      "title_color": "#ffffff"
+    },
+    {
+      "height": 300,
+      "title_size": 56,
+      "page": "photos",
+      "overlay": 25,
+      "focus_y": 70,
+      "kicker": "",
+      "title": "PHOTOS",
+      "image": "images/uploads/group-slide-03.webp",
+      "title_color": "#ffffff"
+    },
+    {
+      "height": 300,
+      "title_size": 56,
+      "page": "publications",
+      "overlay": 25,
+      "focus_y": 70,
+      "kicker": "",
+      "title": "PUBLICATIONS",
+      "image": "images/uploads/group-slide-03.webp",
+      "title_color": "#ffffff"
+    }
+  ]
 }
