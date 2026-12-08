@@ -2,7 +2,7 @@
 @font-face{font-family:Mulish;font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/mulish-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:Mulish;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/mulish-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Mulish;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/mulish-latin-700-normal.woff2) format("woff2")}
-:root{--font:Mulish,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--wrap:1020px}
+:root{--brand:#102b4d;--font:Mulish,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--wrap:1020px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:#fff;color:#5f5f5f;line-height:1.55}
@@ -38,7 +38,7 @@ img{max-width:100%;height:auto}
 .blk p:last-child{margin-bottom:0}
 .blk .md ul,.blk .md ol{padding-left:1.3em;margin:0 0 1em}
 .blk .md img{max-width:100%}
-.blk-hero{position:relative;display:flex;align-items:center;justify-content:center;min-height:var(--h,324px);background:var(--bg,#000) var(--img) center/cover no-repeat;color:var(--fg,#fff);padding:var(--pt) 20px var(--pb)}
+.blk-hero{position:relative;display:flex;align-items:center;justify-content:center;min-height:var(--h,324px);background:var(--bg,#000) var(--img) 50% var(--py,50%)/cover no-repeat;color:var(--fg,#fff);padding:var(--pt) 20px var(--pb)}
 .blk-hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--ov,0))}
 .blk-hero .hin{position:relative;max-width:var(--wrap);width:100%}
 .blk-hero .kicker{font-style:italic;font-size:var(--fs);margin:0 0 .35em}
@@ -61,28 +61,30 @@ img{max-width:100%;height:auto}
 .blk-news .date{font-weight:700}
 .blk-news .item,.blk-news .side{text-align:left}
 .blk-news .tx p{margin:0}
-.blk-news .tx a{color:inherit}
+.blk-news .tx a{color:var(--brand)}
 @media(max-width:700px){.blk-news .cols{flex-direction:column;gap:20px}.blk-news .side{flex-basis:auto}.blk-news .item{grid-template-columns:1fr}}
 .blk-btn .b{display:inline-block;background:var(--btn,#36b5aa);color:var(--fg,#fff);text-decoration:none;font-weight:600;letter-spacing:1px;padding:.8em 2em;border-radius:300px}
 .blk-spacer{padding:0;height:var(--sh,60px)}
 
 /* footer: the two rows in the original Park Group site */
-.site-footer{background:var(--fbg,#212121);color:var(--ffg,#858585);padding:var(--footer-top,64px) 0 var(--footer-bottom,86px)}
+.site-footer{overflow:hidden;background:var(--brand);color:var(--ffg,#858585);padding:var(--footer-top,64px) 0 var(--footer-bottom,86px)}
 .site-footer .fin{max-width:var(--footer-width,1400px);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,var(--footer-col,300px)) minmax(0,1fr);column-gap:var(--footer-gap,56px);row-gap:var(--footer-row-gap,70px);align-items:start}
 .site-footer .footer-primary,.site-footer .footer-secondary{min-width:0;display:flex;flex-direction:column;align-items:var(--footer-logo-align,flex-start)}
-.site-footer .footer-primary-img{width:var(--footer-logo-width,180px);max-width:100%;height:auto;display:block;object-fit:contain}
+.site-footer .footer-primary-img{position:relative;left:var(--f1x,0px);top:var(--f1y,0px);width:var(--footer-logo-width,180px);max-width:100%;height:auto;display:block;object-fit:contain}
 .site-footer .footer-contact,.site-footer .footer-copyright{min-width:0;font-size:var(--footer-size,22px);line-height:1.6;overflow-wrap:anywhere;text-align:left}
+.site-footer .footer-copyright{position:relative;left:var(--fcx,0px);top:var(--fcy,0px);width:var(--fcw,auto);max-width:100%;font-size:var(--fcs,var(--footer-size,22px))}
 .site-footer .footer-contact p,.site-footer .footer-copyright p{margin:0 0 .65em}
 .site-footer .footer-contact p:last-child,.site-footer .footer-copyright p:last-child{margin-bottom:0}
 .site-footer .footer-institution{display:flex;align-items:center;gap:18px;max-width:100%}
-.site-footer .footer-secondary-img{width:var(--footer-logo2-width,170px);max-width:60%;height:auto;object-fit:contain;display:block;opacity:.55;flex-shrink:1;min-width:0}
+.site-footer .footer-secondary-img{position:relative;left:var(--f2x,0px);top:var(--f2y,0px);width:var(--footer-logo2-width,170px);max-width:60%;height:auto;object-fit:contain;display:block;opacity:.55;flex-shrink:1;min-width:0}
 .site-footer .footer-secondary-img:only-child{max-width:100%}
 .site-footer .footer-department{font-size:18px;line-height:1.3;white-space:normal}
 .site-footer .footer-caption{font-size:20px;line-height:1.4;margin:18px 0 0;color:var(--footer-caption-color,#000000)}
 .site-footer a{color:inherit}
 @media(max-width:900px){
  .site-footer .fin{grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:28px}
- .site-footer .footer-contact,.site-footer .footer-copyright{font-size:min(var(--footer-size,22px),18px)}
+ .site-footer .footer-contact{font-size:min(var(--footer-size,22px),18px)}
+ .site-footer .footer-copyright{font-size:min(var(--fcs,var(--footer-size,22px)),18px)}
  .site-footer .footer-department{font-size:15px}
 }
 @media(max-width:700px){
@@ -91,6 +93,8 @@ img{max-width:100%;height:auto}
  .site-footer .footer-contact{grid-row:2}
  .site-footer .footer-secondary{grid-row:3;margin-top:12px}
  .site-footer .footer-copyright{grid-row:4}
+ .site-footer .footer-primary-img,.site-footer .footer-secondary-img,.site-footer .footer-copyright{left:0;top:0}
+ .site-footer .footer-copyright{width:auto}
 }
 .empty-note{padding:40px 20px;text-align:center;color:#888}
 /* GROUP NEWS 제목과 첫 뉴스 사이 간격 */
@@ -125,7 +129,7 @@ img{max-width:100%;height:auto}
 .blk-ss .ss{position:relative;aspect-ratio:calc(1020/var(--ssn,662));background:#f7f7f7;overflow:hidden}
 .blk-ss .ss-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s ease;max-width:none}
 .blk-ss .ss-img.on{opacity:1}
-.blk-ss .ss-btn{position:absolute;right:0;bottom:0;z-index:2;width:204px;min-height:87px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 36px;border-radius:300px;background:#36b5aa;color:#fff;font-size:14.97px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;line-height:1.4}
+.blk-ss .ss-btn{position:absolute;right:0;bottom:0;z-index:2;width:204px;min-height:87px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 36px;border-radius:300px;background:var(--brand);color:#fff;font-size:14.97px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;line-height:1.4}
 /* 구성원 */
 .blk-mem .sec-h{margin:21px 0 28px;font-size:23.8px;line-height:1.575;font-weight:700;color:rgba(26,26,26,.9)}
 .blk-mem .rule+.mem{margin-top:55px}

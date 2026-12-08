@@ -24,9 +24,15 @@
       logo: d.footer && d.footer.logo ? img(d.footer.logo) : '',
       logo2: img(d.footer && d.footer.logo2 != null ? d.footer.logo2 : 'images/uploads/logo-kaist-white.webp')
     });
-    return h('div', { dangerouslySetInnerHTML: { __html: PL.renderHeader(header, 'index.html') + '<div class="empty-note">(본문 영역)</div>' + PL.renderFooter(footer) } });
+    return h('div', { style: d.brand_color ? { '--brand': d.brand_color } : undefined, dangerouslySetInnerHTML: { __html: PL.renderHeader(header, 'index.html') + '<div class="empty-note">(본문 영역)</div>' + PL.renderFooter(footer, d.brand_color) } });
   };
   CMS.registerPreviewTemplate('home', Page);
-  ['research', 'group', 'alumni', 'photos', 'publications', 'teaching', 'contact'].forEach(n => CMS.registerPreviewTemplate(n, Page));
+  ['research', 'group', 'alumni', 'photos', 'publications', 'teaching'].forEach(n => CMS.registerPreviewTemplate(n, Page));
+  const Banners = props => {
+    const d = toJS(props.entry), img = imgResolver(props.getAsset);
+    const hs = (d.pages || []).filter(x => x && x.image).map(x => '<p style="margin:12px 20px 4px;font:600 14px sans-serif">' + (x.page || '') + '</p>' + PL.renderBlocks([{ type: 'hero', image: x.image, kicker: x.kicker, title: x.title, height: x.height, focus_y: x.focus_y, overlay: x.overlay, style: { text_color: '#ffffff', align: 'center', font_size: 24, heading_size: 52, pad_top: 0, pad_bottom: 0 } }], { img })).join('');
+    return h('div', { dangerouslySetInnerHTML: { __html: hs || '<div class="empty-note">(대문 사진을 추가하면 여기에 보여요)</div>' } });
+  };
+  CMS.registerPreviewTemplate('banners', Banners);
   CMS.registerPreviewTemplate('site', Site);
 })();

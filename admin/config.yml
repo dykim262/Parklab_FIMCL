@@ -41,7 +41,8 @@ collections:
             hint: "블록을 추가·삭제하고, 왼쪽의 점 6개(⋮⋮)를 잡아 끌어서 순서를 바꿀 수 있어요. 위에서 아래 순서대로 화면에 나옵니다."
             types:
               # ───────── 배너(큰 사진 + 제목) ─────────
-              - label: 배너 (큰 사진 + 제목)
+              - &t_hero
+                label: 배너 (큰 사진 + 제목)
                 name: hero
                 widget: object
                 summary: "배너 · {{fields.title}}"
@@ -50,6 +51,7 @@ collections:
                   - { label: 작은 글줄 (위), name: kicker, widget: string, required: false }
                   - { label: 큰 제목, name: title, widget: string, required: false }
                   - { label: 배너 높이 (px), name: height, widget: number, value_type: int, min: 80, max: 900, default: 324 }
+                  - { label: 사진 보이는 위치 (0=윗부분, 50=가운데, 100=아랫부분), name: focus_y, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "사진이 배너보다 클 때 어느 부분을 보여 줄지 정해요. 스크롤하면 여기서부터 사진이 위로 올라가요." }
                   - { label: 사진 위 어둡게 (0~90), name: overlay, widget: number, value_type: int, min: 0, max: 90, default: 0, hint: "글자가 안 보이면 숫자를 올리세요. 0은 그대로예요." }
                   - &style
                     label: 글자·색·정렬·여백 설정
@@ -165,7 +167,7 @@ collections:
                     fields:
                       - { label: 배경색, name: bg_color, widget: color, allowInput: true, required: false }
 
-      # ═════════ 아래는 하위 페이지입니다 (Research · Group · Alumni · Photos · Publications · Teaching · Contact) ═════════
+      # ═════════ 아래는 하위 페이지입니다 (Research · Group · Alumni · Photos · Publications · Teaching) ═════════
       - name: research
         label: "Research"
         file: content/research.json
@@ -184,8 +186,8 @@ collections:
                 summary: "제목 · {{fields.title}}"
                 fields:
                   - { label: "제목", name: title, widget: string }
-                  - { label: "제목 글자를 보통 굵기로 (끄면 굵게)", name: title_regular, widget: boolean, default: false }
-                  - { label: "제목 아래 가는 줄 보이기", name: rule, widget: boolean, default: true }
+                  - { label: "제목 글자를 보통 굵기로 (끄면 굵게)", name: title_regular, widget: boolean, default: false, required: false }
+                  - { label: "제목 아래 가는 줄 보이기", name: rule, widget: boolean, default: true, required: false }
                   - { label: "제목과 가는 줄 사이 간격 (px)", name: rule_gap, widget: number, value_type: int, min: 0, max: 200, default: 28 }
                   - { label: "오른쪽 버튼 글자 (비우면 숨김)", name: button_label, widget: string, required: false, hint: "예: Alumni 페이지의 UPDATE INFORMATION 버튼" }
                   - { label: "오른쪽 버튼 연결 주소", name: button_url, widget: string, required: false }
@@ -481,42 +483,39 @@ collections:
               - *t_photo_grid
               - *t_two_columns
 
-      - name: contact
-        label: "Contact"
-        file: content/contact.json
-        format: json
-        fields:
-          - label: 페이지 블록
-            name: blocks
-            widget: list
-            label_singular: 블록
-            hint: "블록을 추가·삭제하고, 왼쪽의 점 6개(⋮⋮)를 잡아 끌어서 순서를 바꿀 수 있어요. 위에서 아래 순서대로 화면에 나옵니다."
-            types:
-              - *t_page_title
-              - *t_richtext
-              - *t_text
-              - *t_image
-              - *t_image_text
-              - *t_button
-              - *t_spacer
-              - *t_slideshow
-              - *t_members
-              - *t_line_list
-              - *t_course_list
-              - *t_publications
-              - *t_photo_grid
-              - *t_two_columns
-
-
   - name: settings
     label: 사이트 공통
     files:
+      - name: banners
+        label: "대문 사진 (페이지별)"
+        file: content/banners.json
+        format: json
+        fields:
+          - label: 페이지별 대문 사진
+            name: pages
+            widget: list
+            label_singular: 페이지
+            summary: "{{fields.page}} · {{fields.image}}"
+            hint: "Research · Group · Photos · Publications 등 Home 외 페이지 맨 위의 큰 사진입니다. 스크롤 모션은 모든 페이지가 같고, 사진만 페이지마다 달라요. (Home의 대문 사진은 Home 페이지의 '배너' 블록에서 바꿔요.) 모션 세기는 '메뉴 · 푸터'에서 조절해요."
+            fields:
+              - label: 어느 페이지의 사진인가요?
+                name: page
+                widget: select
+                options: [{ label: Research, value: research }, { label: Group, value: group }, { label: Photos, value: photos }, { label: Publications, value: publications }, { label: Alumni, value: alumni }, { label: Teaching, value: teaching }]
+              - { label: 대문 사진, name: image, widget: image, required: false, hint: "가로로 긴 큰 사진(가로 1500px 이상 권장)이 좋아요. 비우면 그 페이지는 대문 사진이 없어요." }
+              - { label: 높이 (px), name: height, widget: number, value_type: int, min: 80, max: 900, default: 254 }
+              - { label: 사진 보이는 위치 (0=윗부분, 50=가운데, 100=아랫부분), name: focus_y, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false, hint: "스크롤하면 여기서부터 사진이 위로 올라가요." }
+              - { label: 사진 위 어둡게 (0~90), name: overlay, widget: number, value_type: int, min: 0, max: 90, default: 0, required: false }
+              - { label: 작은 글줄 (선택), name: kicker, widget: string, required: false }
+              - { label: 큰 제목 (선택), name: title, widget: string, required: false }
       - name: site
         label: 메뉴 · 푸터
         file: content/site.json
         format: json
         fields:
           - { label: 브라우저 탭 제목, name: site_title, widget: string }
+          - { label: "★ 공통 남색 (논문 링크 · 맨 아래 배너 · Group Alumni 버튼 색)", name: brand_color, widget: color, allowInput: true, default: "#102b4d", required: false, hint: "여기 한 곳만 바꾸면 세 곳의 색이 함께 바뀝니다. 기본값 #102b4d" }
+          - { label: "★ 대문 사진 스크롤 모션 세기 (%)", name: hero_motion, widget: number, value_type: int, min: 0, max: 200, default: 60, required: false, hint: "모든 페이지 대문 사진에 똑같이 적용돼요. 0이면 모션 없음, 숫자가 클수록 사진이 더 빨리 올라가요. 기본 60" }
           - label: 상단 메뉴 영역
             name: header
             widget: object
@@ -541,6 +540,8 @@ collections:
             fields:
               - { label: 위쪽 FIMCL 로고, name: logo, widget: image, required: false, hint: "미디어에서 FIMCL 로고를 선택하세요. 원본 비율을 유지해 전체를 표시합니다." }
               - { label: FIMCL 로고 너비 (px), name: logo_width, widget: number, value_type: int, min: 40, max: 420, default: 180 }
+              - { label: "FIMCL 로고 위치 · 오른쪽으로 이동 (px)", name: logo_x, widget: number, value_type: int, min: -600, max: 600, default: 0, required: false, hint: "양수=오른쪽, 음수=왼쪽. 다른 요소는 움직이지 않아요." }
+              - { label: "FIMCL 로고 위치 · 아래로 이동 (px)", name: logo_y, widget: number, value_type: int, min: -300, max: 300, default: 0, required: false, hint: "양수=아래, 음수=위" }
               - label: 주소 · 연락처
                 name: text
                 widget: markdown
@@ -550,6 +551,8 @@ collections:
                 hint: "위쪽 오른쪽 영역입니다. 기존 내용의 Copyright 이하 문장은 자동으로 아래 행에 표시합니다. 새로 입력할 때는 저작권 문구를 아래 별도 칸에 넣으세요."
               - { label: 아래쪽 KAIST 로고, name: logo2, widget: image, required: false, default: "images/uploads/logo-kaist-white.webp", hint: "기본 KAIST 이미지가 들어 있습니다. KAIST와 학과명이 합쳐진 이미지를 올리면 학과명 칸은 비우세요." }
               - { label: KAIST 로고 너비 (px), name: logo2_width, widget: number, value_type: int, min: 40, max: 420, default: 170 }
+              - { label: "KAIST 로고 위치 · 오른쪽으로 이동 (px)", name: logo2_x, widget: number, value_type: int, min: -600, max: 600, default: 0, required: false, hint: "양수=오른쪽, 음수=왼쪽" }
+              - { label: "KAIST 로고 위치 · 아래로 이동 (px)", name: logo2_y, widget: number, value_type: int, min: -300, max: 300, default: 0, required: false, hint: "양수=아래, 음수=위" }
               - { label: KAIST 로고 옆 학과명, name: department_text, widget: text, required: false, default: "Department of\nChemistry" }
               - { label: 아래 로고 밑 문구, name: logo2_caption, widget: string, required: false, default: "Make it stand out", hint: "원본 화면의 문구입니다. 비우면 표시하지 않습니다." }
               - { label: 로고 밑 문구 색, name: caption_color, widget: color, allowInput: true, required: false, default: "#000000" }
@@ -560,6 +563,10 @@ collections:
                 default: "Copyright © 2026 The Park Group - Functional Inorganic Materials Chemistry Laboratory (FIMCL)\n\nAll rights reserved."
                 buttons: [bold, italic, link]
                 editor_components: []
+              - { label: "저작권 문구 글자 크기 (px, 0이면 연락처와 같게)", name: copyright_size, widget: number, value_type: int, min: 0, max: 48, default: 0, required: false }
+              - { label: "저작권 문구 블록 너비 (px, 0이면 자동)", name: copyright_width, widget: number, value_type: int, min: 0, max: 1800, default: 0, required: false, hint: "글이 이 너비에서 줄바꿈돼요. 0이면 오른쪽 칸 전체를 써요." }
+              - { label: "저작권 문구 위치 · 오른쪽으로 이동 (px)", name: copyright_x, widget: number, value_type: int, min: -600, max: 600, default: 0, required: false, hint: "양수=오른쪽, 음수=왼쪽" }
+              - { label: "저작권 문구 위치 · 아래로 이동 (px)", name: copyright_y, widget: number, value_type: int, min: -300, max: 300, default: 0, required: false, hint: "양수=아래, 음수=위" }
               - label: 로고 정렬 (왼쪽 칸 안에서)
                 name: logo_align
                 widget: select
@@ -572,5 +579,4 @@ collections:
               - { label: 연락처 · 저작권 글자 크기 (px), name: font_size, widget: number, value_type: int, min: 12, max: 36, default: 22 }
               - { label: 위 여백 (px), name: pad_top, widget: number, value_type: int, min: 0, max: 240, default: 64 }
               - { label: 아래 여백 (px), name: pad_bottom, widget: number, value_type: int, min: 0, max: 240, default: 86 }
-              - { label: 배경색, name: bg_color, widget: color, allowInput: true, required: false }
               - { label: 글자색, name: text_color, widget: color, allowInput: true, required: false }

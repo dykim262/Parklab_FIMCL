@@ -40,7 +40,7 @@
       const img = b.image ? 'url("' + abs(o.img(b.image)).replace(/"/g, '%22') + '")' : 'none';
       const inner = '<div class="hin">' + (b.kicker ? '<p class="kicker">' + esc(b.kicker) + '</p>' : '') +
         (b.title ? '<h1 class="title">' + esc(b.title) + '</h1>' : '') + '</div>';
-      return blk('blk-hero', b, inner, ['--h:' + Math.max(80, Math.min(num(b.height, 324), 900)) + 'px', '--img:' + img, '--ov:' + Math.max(0, Math.min(num(b.overlay, 0), 90)) / 100], false);
+      return blk('blk-hero' + (b.image ? ' has-motion' : ''), b, inner, ['--h:' + Math.max(80, Math.min(num(b.height, 324), 900)) + 'px', '--img:' + img, '--py:' + Math.max(0, Math.min(num(b.focus_y, 50), 100)) + '%', '--ov:' + Math.max(0, Math.min(num(b.overlay, 0), 90)) / 100], false);
     },
     text(b) {
       return blk('blk-text', b, (b.heading ? '<h2>' + esc(b.heading) + '</h2>' : '') + '<div class="md">' + md(b.body) + '</div>');
@@ -148,15 +148,15 @@
     h = h || {};
     const cur = String(current || '').replace(/^\.\//, '');
     const same = u => { u = String(u || '').replace(/^\.\//, '').split('#')[0].split('?')[0]; return u === cur || (cur === 'index.html' && (u === '' || u === './')); };
-    const nav = (h.menu || []).map(m => '<a href="' + esc(safeUrl(m.url)) + '"' + (same(m.url) ? ' aria-current="page"' : '') + '>' + esc(m.label) + '</a>').join('');
+    const nav = (h.menu || []).filter(m => !/(^|\/)contact\.html$/i.test(String(m.url || '').split(/[?#]/)[0])).map(m => '<a href="' + esc(safeUrl(m.url)) + '"' + (same(m.url) ? ' aria-current="page"' : '') + '>' + esc(m.label) + '</a>').join('');
     const st = (col(h.bg_color) ? '--hbg:' + col(h.bg_color) + ';' : '') + (col(h.button_color) ? '--cta:' + col(h.button_color) : '');
     return '<header class="site-header" style="' + esc(st) + '"><div class="bar"><a class="logo" href="index.html">' +
       (h.logo ? '<img src="' + esc(h.logo) + '" alt="Park Group">' : '<strong>Park Group</strong>') + '</a>' +
       '<nav id="main-nav">' + nav + '</nav>' +
-      (h.button_label ? '<a class="cta" href="' + esc(safeUrl(h.button_url)) + '">' + esc(h.button_label) + '</a>' : '') +
+      (h.button_label && !/(^|\/)contact\.html$/i.test(String(h.button_url || '').split(/[?#]/)[0]) ? '<a class="cta" href="' + esc(safeUrl(h.button_url)) + '">' + esc(h.button_label) + '</a>' : '') +
       '<button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></header>';
   }
-  function renderFooter(f) {
+  function renderFooter(f, brand) {
     f = f || {};
     // Keep existing CMS content, including the original combined contact/copyright field.
     const legacy = String(f.text || '');
@@ -167,7 +167,7 @@
     const copyright = f.copyright_text == null ? fallbackCopyright : String(f.copyright_text);
     const limit = (value, fallback, lo, hi) => Math.max(lo, Math.min(num(value, fallback), hi));
     const css = [
-      '--fbg:' + (col(f.bg_color) || '#212121'),
+      '--brand:' + (col(brand) || '#102b4d'),
       '--ffg:' + (col(f.text_color) || '#858585'),
       '--footer-width:' + limit(f.content_width, 1400, 640, 1800) + 'px',
       '--footer-col:' + limit(f.logo_column_width, 300, 120, 420) + 'px',
@@ -179,8 +179,14 @@
       '--footer-logo-width:' + limit(f.logo_width, 180, 40, 420) + 'px',
       '--footer-logo2-width:' + limit(f.logo2_width, 170, 40, 420) + 'px',
       '--footer-logo-align:' + pick(f.logo_align, ['flex-start', 'center', 'flex-end'], 'flex-start'),
-      '--footer-caption-color:' + (col(f.caption_color) || '#000000')
-    ].join(';');
+      '--footer-caption-color:' + (col(f.caption_color) || '#000000'),
+      // 로고·저작권 문구의 위치(x: 오른쪽으로, y: 아래로 · 음수는 반대 방향)와 크기
+      '--f1x:' + limit(f.logo_x, 0, -600, 600) + 'px', '--f1y:' + limit(f.logo_y, 0, -300, 300) + 'px',
+      '--f2x:' + limit(f.logo2_x, 0, -600, 600) + 'px', '--f2y:' + limit(f.logo2_y, 0, -300, 300) + 'px',
+      '--fcx:' + limit(f.copyright_x, 0, -600, 600) + 'px', '--fcy:' + limit(f.copyright_y, 0, -300, 300) + 'px',
+      (num(f.copyright_width, 0) > 0 ? '--fcw:' + limit(f.copyright_width, 600, 120, 1800) + 'px' : ''),
+      (num(f.copyright_size, 0) > 0 ? '--fcs:' + limit(f.copyright_size, 22, 10, 48) + 'px' : '')
+    ].filter(Boolean).join(';');
     const logo = f.logo ? '<img class="footer-primary-img" src="' + esc(safeUrl(f.logo)) + '" alt="FIMCL">' : '';
     const logo2Path = f.logo2 == null ? 'images/uploads/logo-kaist-white.webp' : f.logo2;
     const logo2 = logo2Path ? '<img class="footer-secondary-img" src="' + esc(safeUrl(logo2Path)) + '" alt="KAIST">' : '';
@@ -237,19 +243,57 @@
     });
   }
 
-  root.PL = { renderBlocks, renderHeader, renderFooter, wireMenu, wireExtras, md };
+  /* 대문 사진 스크롤 모션: 스크롤하면 사진이 배너 안에서 위로 올라갑니다. 모든 페이지 공통. */
+  function wireHeroMotion(scope, speed) {
+    const heroes = [].slice.call(scope.querySelectorAll('.blk-hero.has-motion'));
+    speed = Math.max(0, Math.min(num(speed, 60), 200)) / 100;
+    if (!heroes.length || !speed || (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const st = heroes.map(el => {
+      const m = /url\("?([^")]+)"?\)/.exec(el.style.getPropertyValue('--img')), o = { el: el, nw: 0, nh: 0, f0: (parseFloat(el.style.getPropertyValue('--py')) || 50) / 100 };
+      if (m) { const im = new Image(); im.onload = () => { o.nw = im.naturalWidth; o.nh = im.naturalHeight; tick(); }; im.src = m[1]; }
+      return o;
+    });
+    let queued = false;
+    function tick() {
+      queued = false;
+      const y = Math.max(0, root.pageYOffset || document.documentElement.scrollTop || 0);
+      st.forEach(o => {
+        if (!o.nw) return;
+        const W = o.el.clientWidth, H = o.el.clientHeight, ih = o.nh * Math.max(W / o.nw, H / o.nh), slack = ih - H;
+        if (slack < 1) return;
+        const shift = Math.min(y * speed, slack * (1 - o.f0));
+        o.el.style.setProperty('--py', ((o.f0 * slack + shift) / slack * 100).toFixed(2) + '%');
+      });
+    }
+    const req = () => { if (!queued) { queued = true; root.requestAnimationFrame(tick); } };
+    root.addEventListener('scroll', req, { passive: true });
+    root.addEventListener('resize', req);
+    tick();
+  }
+
+  root.PL = { wireHeroMotion, renderBlocks, renderHeader, renderFooter, wireMenu, wireExtras, md };
 
   // Public page bootstrap (skipped inside the admin preview).
   if (root.document && document.getElementById('site-main')) {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
     const page = document.body.dataset.page || 'home';
-    Promise.all([get('content/' + page + '.json'), get('content/site.json')]).then(([p, s]) => {
+    const soft = u => get(u).catch(() => ({}));
+    Promise.all([get('content/' + page + '.json'), get('content/site.json'), page === 'home' ? {} : soft('content/banners.json')]).then(([p, s, bn]) => {
+      // Home 외 페이지: 맨 위에 '대문 사진'(content/banners.json)을 붙입니다. 페이지 안에 이미 배너 블록이 있으면 그것을 씁니다.
+      let blocks = p.blocks || [];
+      const mine = ((bn && bn.pages) || []).filter(x => x && x.page === page && x.image)[0];
+      if (mine && !(blocks[0] && blocks[0].type === 'hero')) {
+        blocks = [{ type: 'hero', image: mine.image, kicker: mine.kicker, title: mine.title, height: mine.height, focus_y: mine.focus_y, overlay: mine.overlay,
+          style: { text_color: '#ffffff', align: 'center', font_size: 24, heading_size: 52, pad_top: 0, pad_bottom: 0 } }].concat(blocks);
+      }
       if (s.site_title && page === 'home') document.title = s.site_title; // 하위 페이지는 각 html 파일의 제목을 씁니다
       document.getElementById('site-header').innerHTML = renderHeader(s.header, (location.pathname.split('/').pop() || 'index.html'));
-      document.getElementById('site-main').innerHTML = renderBlocks(p.blocks);
-      document.getElementById('site-footer').innerHTML = renderFooter(s.footer);
+      document.getElementById('site-main').innerHTML = renderBlocks(blocks);
+      document.getElementById('site-footer').innerHTML = renderFooter(s.footer, s.brand_color);
+      if (col(s.brand_color)) document.documentElement.style.setProperty('--brand', col(s.brand_color));
       wireMenu(document);
       wireExtras(document);
+      wireHeroMotion(document, s.hero_motion == null ? 60 : s.hero_motion);
       document.documentElement.dataset.ready = '1';
     }).catch(e => {
       document.getElementById('site-main').innerHTML = '<p class="empty-note">페이지 내용을 불러오지 못했어요. (' + esc(e.message) + ')</p>';
