@@ -4,6 +4,37 @@
   if (!window.CMS || !h) { console.error('Decap preview: CMS/h not available'); return; }
   CMS.registerPreviewStyle('../css/site.css');
 
+  /* 글 편집 칸 도구줄(굵게·기울임 옆)에 '아래첨자 X₂' · '위첨자 X²' 버튼을 붙입니다.
+     글자를 드래그해 선택하고 누르면 _{글자} / ^{글자} 로 감싸지고, 사이트에서는 첨자로 나옵니다. */
+  (function () {
+    const findEditor = btn => { let n = btn; for (let k = 0; k < 8 && n; k++, n = n.parentElement) { const e = n.querySelector && n.querySelector('[contenteditable="true"]'); if (e) return e; } return null; };
+    const make = (src, title, label, mark) => {
+      const b = src.cloneNode(false); b.type = 'button'; b.title = title;
+      b.setAttribute('data-script-btn', mark);
+      b.innerHTML = '<span style="display:inline-block;min-width:22px;font:600 14px/20px sans-serif;color:#7a8291">' + label + '</span>';
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', e => {
+        e.preventDefault();
+        const ed = findEditor(b); if (!ed) return;
+        const sel = window.getSelection(); const txt = sel ? sel.toString() : '';
+        // 붙여넣기 이벤트로 넣어야 편집기(Slate)가 변경을 인식합니다.
+        const dt = new DataTransfer(); dt.setData('text/plain', mark + '{' + txt + '}');
+        ed.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      });
+      return b;
+    };
+    const scan = () => {
+      document.querySelectorAll('button[title="기울임체"]').forEach(it => {
+        const bar = it.parentElement; if (!bar || bar.querySelector('[data-script-btn]')) return;
+        const next = it.nextSibling;
+        bar.insertBefore(make(it, '아래첨자 (글자를 선택하고 누르세요)', 'X₂', '_'), next);
+        bar.insertBefore(make(it, '위첨자 (글자를 선택하고 누르세요)', 'X²', '^'), next);
+      });
+    };
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    scan();
+  })();
+
   const imgResolver = getAsset => p => {
     if (!p) return '';
     let u = '';
