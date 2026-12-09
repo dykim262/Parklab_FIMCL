@@ -27,10 +27,10 @@
       "title_size": 56,
       "page": "group",
       "overlay": 25,
-      "focus_y": 20,
+      "focus_y": 66,
       "kicker": "",
       "title": "GROUP",
-      "image": "images/uploads/group-slide-08.webp",
+      "image": "images/uploads/group-slide-01.webp",
       "title_color": "#ffffff"
     },
     {
@@ -38,10 +38,10 @@
       "title_size": 56,
       "page": "photos",
       "overlay": 25,
-      "focus_y": 70,
+      "focus_y": 23,
       "kicker": "",
       "title": "PHOTOS",
-      "image": "images/uploads/photo-005.webp",
+      "image": "images/uploads/group-slide-08.webp",
       "title_color": "#ffffff"
     },
     {
