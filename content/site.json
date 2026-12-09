@@ -34,22 +34,24 @@
     ]
   },
   "footer": {
-    "content_width": 1000,
-    "logo_y": "",
+    "content_width": 1100,
+    "logo2_y": -15,
+    "logo_x": 1,
+    "logo_y": -10,
     "bg_color": "#212121",
-    "pad_top": 64,
+    "pad_top": 50,
     "logo": "images/uploads/fimcl-logo_검은배경흰글씨.webp",
     "text": "Chemistry Building #3131, 3132, Department of Chemistry, KAIST\n\n291 Daehak-ro, Daejeon 34141, Republic of Korea\n\nTEL: +82-42-350-2832 / E-mail: [sarah.park@kaist.ac.kr](mailto:sarah.park@kaist.ac.kr)\n\nCopyright © 2026 The Park Group All rights reserved.",
-    "column_gap": 28,
+    "column_gap": 20,
     "logo2_caption": "",
     "logo2_width": 150,
     "logo_column_width": 300,
     "text_color": "#ffffff",
-    "font_size": 15,
-    "row_gap": 60,
+    "font_size": 14,
+    "row_gap": 20,
     "logo_align": "flex-start",
     "logo_width": 150,
-    "pad_bottom": 86,
+    "pad_bottom": 50,
     "department_text": ""
   }
 }
