@@ -1,7 +1,7 @@
 {
   "pages": [
     {
-      "height": 300,
+      "height": 400,
       "title_size": 52,
       "page": "home",
       "overlay": 25,
@@ -12,7 +12,7 @@
       "title_color": "#ffffff"
     },
     {
-      "height": 300,
+      "height": 400,
       "title_size": 56,
       "page": "research",
       "overlay": 25,
@@ -23,7 +23,7 @@
       "title_color": "#ffffff"
     },
     {
-      "height": 300,
+      "height": 400,
       "title_size": 56,
       "page": "group",
       "overlay": 25,
@@ -34,7 +34,7 @@
       "title_color": "#ffffff"
     },
     {
-      "height": 300,
+      "height": 400,
       "title_size": 56,
       "page": "photos",
       "overlay": 25,
@@ -45,7 +45,7 @@
       "title_color": "#ffffff"
     },
     {
-      "height": 300,
+      "height": 400,
       "title_size": 56,
       "page": "publications",
       "overlay": 25,
