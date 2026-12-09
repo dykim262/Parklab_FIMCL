@@ -34,7 +34,7 @@
     ]
   },
   "footer": {
-    "content_width": 1400,
+    "content_width": 1000,
     "logo_y": "",
     "bg_color": "#212121",
     "pad_top": 64,
@@ -43,10 +43,10 @@
     "column_gap": 28,
     "logo2_caption": "",
     "logo2_width": 150,
-    "logo_column_width": 400,
-    "text_color": "#9a9a9a",
-    "font_size": 17,
-    "row_gap": 70,
+    "logo_column_width": 300,
+    "text_color": "#ffffff",
+    "font_size": 15,
+    "row_gap": 60,
     "logo_align": "flex-start",
     "logo_width": 150,
     "pad_bottom": 86,
