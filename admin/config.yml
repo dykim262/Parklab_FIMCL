@@ -298,11 +298,11 @@ collections:
                         summary: "{{fields.number}}. {{fields.title}}"
                         fields:
                           - { label: "번호 (예: 57)", name: number, widget: string, required: false }
-                          - { label: "논문 제목", name: title, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
+                          - { label: "논문 제목", name: title, widget: markdown, required: false, hint: "아래첨자는 _{ } 위첨자는 ^{ } 로 쓰세요. 예) H_{2}O → H₂O, Zn^{2+} → Zn²⁺ (글자 사이에 붙여 쓰기)", buttons: [bold, italic, link], editor_components: [], modes: [rich_text, raw] }
                           - { label: "논문 링크 (제목을 누르면 열림)", name: url, widget: string, required: false, hint: "https://로 시작하는 주소. 비우면 링크 없이 제목만 나와요." }
-                          - { label: "저자", name: authors, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
-                          - { label: "학술지·연도", name: journal, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
-                          - { label: "추가 설명 (예: Special issue)", name: note, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
+                          - { label: "저자", name: authors, widget: markdown, required: false, hint: "아래첨자는 _{ } 위첨자는 ^{ } 로 쓰세요. 예) H_{2}O → H₂O, Zn^{2+} → Zn²⁺ (글자 사이에 붙여 쓰기)", buttons: [bold, italic, link], editor_components: [], modes: [rich_text, raw] }
+                          - { label: "학술지·연도", name: journal, widget: markdown, required: false, hint: "아래첨자는 _{ } 위첨자는 ^{ } 로 쓰세요. 예) H_{2}O → H₂O, Zn^{2+} → Zn²⁺ (글자 사이에 붙여 쓰기)", buttons: [bold, italic, link], editor_components: [], modes: [rich_text, raw] }
+                          - { label: "추가 설명 (예: Special issue)", name: note, widget: markdown, required: false, hint: "아래첨자는 _{ } 위첨자는 ^{ } 로 쓰세요. 예) H_{2}O → H₂O, Zn^{2+} → Zn²⁺ (글자 사이에 붙여 쓰기)", buttons: [bold, italic, link], editor_components: [], modes: [rich_text, raw] }
                           - label: 대표 그림
                             name: images
                             widget: list

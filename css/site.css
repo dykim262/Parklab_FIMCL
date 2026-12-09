@@ -78,12 +78,17 @@ body.no-hero #site-main{padding-top:var(--hh,64px)}
 .blk-spacer{padding:0;height:var(--sh,60px)}
 
 /* footer: the two rows in the original Park Group site */
-.site-footer{overflow:hidden;background:var(--brand);color:var(--ffg,#858585);padding:var(--footer-top,64px) 0 var(--footer-bottom,86px)}
-.site-footer .fin{max-width:var(--footer-width,1400px);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,var(--footer-col,300px)) minmax(0,1fr);column-gap:var(--footer-gap,56px);row-gap:var(--footer-row-gap,70px);align-items:start}
+.site-footer{overflow:hidden;background:var(--brand);color:var(--ffg,#858585);padding:var(--footer-top,40px) 0 var(--footer-bottom,40px)}
+.site-footer .fin{max-width:var(--footer-width,1400px);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,var(--footer-col,300px)) minmax(0,1fr);column-gap:var(--footer-gap,40px);row-gap:var(--footer-row-gap,24px);align-items:center}
+/* 왼쪽 열: FIMCL 로고(위) · KAIST 로고(아래) / 오른쪽 열: 주소(위) · 저작권(아래) */
+.site-footer .footer-primary{grid-column:1;grid-row:1}
+.site-footer .footer-secondary{grid-column:1;grid-row:2}
+.site-footer .footer-contact{grid-column:2;grid-row:1}
+.site-footer .footer-copyright{grid-column:2;grid-row:2}
 .site-footer .footer-primary,.site-footer .footer-secondary{min-width:0;display:flex;flex-direction:column;align-items:var(--footer-logo-align,flex-start)}
 .site-footer .footer-primary-img{position:relative;left:var(--f1x,0px);top:var(--f1y,0px);width:var(--footer-logo-width,180px);max-width:100%;height:auto;display:block;object-fit:contain}
-.site-footer .footer-contact,.site-footer .footer-copyright{min-width:0;font-size:var(--footer-size,22px);line-height:1.6;overflow-wrap:anywhere;text-align:left}
-.site-footer .footer-copyright{position:relative;left:var(--fcx,0px);top:var(--fcy,0px);width:var(--fcw,auto);max-width:100%;font-size:var(--fcs,var(--footer-size,22px))}
+.site-footer .footer-contact,.site-footer .footer-copyright{min-width:0;font-size:var(--footer-size,16px);line-height:1.6;overflow-wrap:anywhere;text-align:left}
+.site-footer .footer-copyright{position:relative;left:var(--fcx,0px);top:var(--fcy,0px);width:var(--fcw,auto);max-width:100%;font-size:var(--fcs,var(--footer-size,16px))}
 .site-footer .footer-contact p,.site-footer .footer-copyright p{margin:0 0 .65em}
 .site-footer .footer-contact p:last-child,.site-footer .footer-copyright p:last-child{margin-bottom:0}
 .site-footer .footer-institution{display:flex;align-items:center;gap:18px;max-width:100%}
@@ -94,12 +99,13 @@ body.no-hero #site-main{padding-top:var(--hh,64px)}
 .site-footer a{color:inherit}
 @media(max-width:900px){
  .site-footer .fin{grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:28px}
- .site-footer .footer-contact{font-size:min(var(--footer-size,22px),18px)}
- .site-footer .footer-copyright{font-size:min(var(--fcs,var(--footer-size,22px)),18px)}
+ .site-footer .footer-contact{font-size:min(var(--footer-size,16px),18px)}
+ .site-footer .footer-copyright{font-size:min(var(--fcs,var(--footer-size,16px)),18px)}
  .site-footer .footer-department{font-size:15px}
 }
 @media(max-width:700px){
  .site-footer .fin{grid-template-columns:minmax(0,1fr);row-gap:24px}
+ .site-footer .footer-primary,.site-footer .footer-secondary,.site-footer .footer-contact,.site-footer .footer-copyright{grid-column:1}
  .site-footer .footer-primary{grid-row:1}
  .site-footer .footer-contact{grid-row:2}
  .site-footer .footer-secondary{grid-row:3;margin-top:12px}
@@ -229,3 +235,5 @@ body.no-hero #site-main{padding-top:var(--hh,64px)}
 
 /* 대문 사진 바로 아래에 제목 블록이 없을 때 최소 간격 */
 .blk-hero + .blk-pg:not(.blk-pt){margin-top:48px}
+
+.blk-pg sub,.blk-pg sup,.blk-news sub,.blk-news sup{font-size:.75em;line-height:0}

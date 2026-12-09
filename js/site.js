@@ -9,10 +9,16 @@
   if (root.marked) root.marked.use({ renderer: { html() { return ''; } } }); // drop raw HTML typed into text boxes
   const fixLinks = h => h.replace(/<a href="(javascript|data|vbscript):[^"]*"/gi, '<a href="#"')
     .replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1');
-  const md = s => fixLinks(root.marked ? root.marked.parse(String(s || '')) : esc(s));
+  /* 아래첨자·위첨자: H_{2}O → H₂O, Zn^{2+} → Zn²⁺ (<sub>2</sub>, <sup>2+</sup> 를 직접 써도 됩니다) */
+  // marked가 HTML 태그를 지우므로, 임시 기호로 바꿔 두었다가 변환 뒤에 <sub>/<sup>으로 되돌립니다.
+  const sup = s => String(s == null ? '' : s)
+    .replace(/\\?_\{([^{}\n]+)\}/g, '\uE001$1\uE002').replace(/\\?\^\{([^{}\n]+)\}/g, '\uE003$1\uE004')
+    .replace(/<sub>([^<]*)<\/sub>/gi, '\uE001$1\uE002').replace(/<sup>([^<]*)<\/sup>/gi, '\uE003$1\uE004');
+  const unsup = h => h.replace(/\uE001/g, '<sub>').replace(/\uE002/g, '</sub>').replace(/\uE003/g, '<sup>').replace(/\uE004/g, '</sup>');
+  const md = s => fixLinks(unsup(root.marked ? root.marked.parse(sup(s || '')) : esc(s)));
   // 이메일 주소가 자동 링크로 바뀌어 밑줄이 생기지 않게 (원본은 글자만 표시)
   const plainMail = h => h.replace(/<a href="mailto:([^"]*)">([^<]*)<\/a>/g, (m, a, t) => (a === t ? t : m));
-  const mdInline = s => fixLinks(root.marked ? root.marked.parseInline(String(s || '')) : esc(s));
+  const mdInline = s => fixLinks(unsup(root.marked ? root.marked.parseInline(sup(s || '')) : esc(s)));
 
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : esc(d); };
@@ -170,14 +176,14 @@
       '--brand:' + (col(brand) || '#102b4d'),
       '--ffg:' + (col(f.text_color) || '#858585'),
       '--footer-width:' + limit(f.content_width, 1400, 640, 1800) + 'px',
-      '--footer-col:' + limit(f.logo_column_width, 300, 120, 420) + 'px',
-      '--footer-gap:' + limit(f.column_gap, 56, 12, 160) + 'px',
-      '--footer-row-gap:' + limit(f.row_gap, 70, 0, 200) + 'px',
-      '--footer-size:' + limit(f.font_size, 22, 12, 36) + 'px',
-      '--footer-top:' + limit(f.pad_top, 64, 0, 240) + 'px',
-      '--footer-bottom:' + limit(f.pad_bottom, 86, 0, 240) + 'px',
-      '--footer-logo-width:' + limit(f.logo_width, 180, 40, 420) + 'px',
-      '--footer-logo2-width:' + limit(f.logo2_width, 170, 40, 420) + 'px',
+      '--footer-col:' + limit(f.logo_column_width, 260, 120, 420) + 'px',
+      '--footer-gap:' + limit(f.column_gap, 40, 12, 160) + 'px',
+      '--footer-row-gap:' + limit(f.row_gap, 24, 0, 200) + 'px',
+      '--footer-size:' + limit(f.font_size, 16, 12, 36) + 'px',
+      '--footer-top:' + limit(f.pad_top, 40, 0, 240) + 'px',
+      '--footer-bottom:' + limit(f.pad_bottom, 40, 0, 240) + 'px',
+      '--footer-logo-width:' + limit(f.logo_width, 150, 40, 420) + 'px',
+      '--footer-logo2-width:' + limit(f.logo2_width, 140, 40, 420) + 'px',
       '--footer-logo-align:' + pick(f.logo_align, ['flex-start', 'center', 'flex-end'], 'flex-start'),
       '--footer-caption-color:' + (col(f.caption_color) || '#000000'),
       // 로고·저작권 문구의 위치(x: 오른쪽으로, y: 아래로 · 음수는 반대 방향)와 크기
