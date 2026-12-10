@@ -2,10 +2,10 @@
   "blocks": [
     {
       "type": "hero",
-      "image": "images/uploads/hero-mof.webp",
+      "image": "images/uploads/fimcl_triptycene_edit.png",
       "kicker": "Korea Advanced Institute of Science and Technology",
       "title": "INORGANIC MATERIALS CHEMISTRY",
-      "height": 310,
+      "height": 400,
       "overlay": 0,
       "style": {
         "text_color": "#ffffff",
@@ -14,7 +14,8 @@
         "heading_size": 52,
         "pad_top": 0,
         "pad_bottom": 0
-      }
+      },
+      "focus_y": 60
     },
     {
       "type": "news_list",
