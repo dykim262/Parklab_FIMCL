@@ -6,9 +6,9 @@
 backend:
   name: github
   auth_scope: public_repo
-  repo: mitsuriny0214/Parklab_FIMCL                           # [ ★ 수정 필요 ] 예: parklab-kaist/parklab-site
+  repo: dykim262/Parklab_FIMCL                         # [ ★ 수정 필요 ] 예: parklab-kaist/parklab-site
   branch: main
-  base_url: https://sveltia-cms-auth.mitsuriny0214.workers.dev  # [ ★ 수정 필요 ] Cloudflare 로그인 중계 주소
+  base_url: https://sveltia-cms-auth.dayon9602.workers.dev  # [ ★ 수정 필요 ] Cloudflare 로그인 중계 주소
   commit_messages:
     create: "관리자 화면에서 새 항목 추가: {{collection}} {{slug}}"
     update: "관리자 화면에서 수정: {{collection}} {{slug}}"
