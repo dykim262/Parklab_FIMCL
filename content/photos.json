@@ -9,12 +9,17 @@
         "pad_top": 48,
         "pad_bottom": 42,
         "align": "center"
-      }
+      },
+      "title_regular": false
     },
     {
       "type": "photo_grid",
       "columns": 4,
       "items": [
+        {
+          "image": "images/uploads/img_1824.jpg",
+          "title": "261208 M.E. CSY after defense"
+        },
         {
           "image": "images/uploads/photo-001.webp",
           "title": "260611 Dr. LJK after defense"
