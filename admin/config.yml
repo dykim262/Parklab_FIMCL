@@ -21,7 +21,7 @@ local_backend: true
 
 locale: ko
 publish_mode: simple        # '게시'를 누르면 바로 공개됩니다 (검토 단계 없음)
-site_url: https://mitsuriny0214.github.io/Parklab_FIMCL/   # [ ★ 수정 필요 ] 공개 사이트 주소 (관리자 화면의 '사이트 보기' 링크)
+site_url: https://dykim262.github.io/Parklab_FIMCL/   # [ ★ 수정 필요 ] 공개 사이트 주소 (관리자 화면의 '사이트 보기' 링크)
 media_folder: images/uploads
 public_folder: images/uploads
 
