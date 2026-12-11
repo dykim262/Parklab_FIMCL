@@ -20,16 +20,12 @@
         "url": "group.html"
       },
       {
-        "label": "Photos",
-        "url": "photos.html"
-      },
-      {
         "label": "Publications",
         "url": "publications.html"
       },
       {
-        "label": "Teaching",
-        "url": "teaching.html"
+        "label": "Photos",
+        "url": "photos.html"
       }
     ]
   },
